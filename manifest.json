@@ -1,0 +1,23 @@
+
+{
+  "id": "./",
+  "name": "INSTMAX - Your World. Your Community.",
+  "short_name": "INSTMAX",
+  "description": "Your World. Your Community.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#100b18",
+  "theme_color": "#160d25",
+  "categories": ["social", "communication"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
