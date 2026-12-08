@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b18">
+  <meta name="description" content="PRAFUL SOCIAL - Connect, share and explore.">
+  <title>PRAFUL SOCIAL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#" onclick="showPage('home')">
+    <span class="brand-icon">P</span>
+    PRAFUL <b>SOCIAL</b>
+  </a>
+
+  <div class="search-box">
+    <span>⌕</span>
+    <input id="searchInput" placeholder="Search people and posts...">
+  </div>
+
+  <div class="top-actions">
+    <button class="icon-btn" onclick="showPage('notifications')" title="Notifications">♧</button>
+    <button class="avatar small-avatar" onclick="showPage('profile')">P</button>
+  </div>
+</header>
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-title">MENU</div>
+    <button class="nav-item active" data-page="home" onclick="showPage('home')">⌂ <span>Home</span></button>
+    <button class="nav-item" data-page="explore" onclick="showPage('explore')">⌕ <span>Explore</span></button>
+    <button class="nav-item" data-page="reels" onclick="showPage('reels')">▷ <span>Reels</span></button>
+    <button class="nav-item" data-page="messages" onclick="showPage('messages')">✉ <span>Messages</span></button>
+    <button class="nav-item" data-page="notifications" onclick="showPage('notifications')">♡ <span>Notifications</span></button>
+    <button class="nav-item" data-page="saved" onclick="showPage('saved')">⚑ <span>Saved</span></button>
+
+    <div class="sidebar-title second-title">ACCOUNT</div>
+    <button class="nav-item" data-page="profile" onclick="showPage('profile')">◎ <span>My Profile</span></button>
+    <button class="nav-item" data-page="settings" onclick="showPage('settings')">⚙ <span>Settings</span></button>
+
+    <div class="sidebar-bottom">
+      <div class="mini-logo">P</div>
+      <div><b>PRAFUL SOCIAL</b><small>Connect your world</small></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <section id="home" class="page active-page">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">YOUR SOCIAL WORLD</p>
+          <h1>Welcome to <span>PRAFUL SOCIAL</span></h1>
+          <p class="muted">Discover moments. Share happiness. Connect together.</p>
+        </div>
+        <div class="welcome-icon">✦</div>
+      </div>
+
+      <div class="stories-section">
+        <div class="section-heading">
+          <h2>Stories</h2>
+          <span class="muted">Your daily moments</span>
+        </div>
+        <div class="stories">
+          <button class="story add-story" onclick="document.getElementById('postText').focus()">
+            <span>＋</span><small>Your Story</small>
+          </button>
+          <div class="story"><div class="story-ring">A</div><small>Alex</small></div>
+          <div class="story"><div class="story-ring pink">S</div><small>Sara</small></div>
+          <div class="story"><div class="story-ring orange">R</div><small>Rahul</small></div>
+          <div class="story"><div class="story-ring blue">M</div><small>Maya</small></div>
+        </div>
+      </div>
+
+      <div class="composer card">
+        <div class="composer-top">
+          <div class="avatar">P</div>
+          <textarea id="postText" placeholder="What's happening? Share your thoughts..."></textarea>
+        </div>
+        <div class="composer-bottom">
+          <span class="muted">✦ Share a moment with everyone</span>
+          <button class="primary-btn" id="publishBtn">＋ Publish</button>
+        </div>
+      </div>
+
+      <div class="section-heading feed-heading">
+        <h2>Latest Posts</h2>
+        <span class="live-label">● LIVE FEED DEMO</span>
+      </div>
+
+      <div id="feed">
+        <article class="post card">
+          <div class="post-header">
+            <div class="avatar purple">A</div>
+            <div class="post-user"><b>Alex Morgan</b><small>@alexmorgan · 2 hours ago</small></div>
+            <button class="more-btn">•••</button>
+          </div>
+          <p class="post-text">Beautiful moments make beautiful memories. Enjoy every little thing in life! ✨</p>
+          <img class="post-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000" alt="Beautiful mountain landscape">
+          <div class="post-stats"><span>❤️ <b class="like-count">128</b> likes</span><span>24 comments</span></div>
+          <div class="post-actions">
+            <button class="like-btn" onclick="toggleLike(this)">♡ Like</button>
+            <button onclick="commentPost()">◯ Comment</button>
+            <button onclick="sharePost()">↗ Share</button>
+            <button class="save-btn" onclick="toggleSave(this)">⚑ Save</button>
+          </div>
+        </article>
+
+        <article class="post card">
+          <div class="post-header">
+            <div class="avatar orange">R</div>
+            <div class="post-user"><b>Rahul Patel</b><small>@rahul · 5 hours ago</small></div>
+            <button class="more-btn">•••</button>
+          </div>
+          <p class="post-text">Keep learning, keep growing. Your journey is your own! 🚀</p>
+          <div class="quote-image">
+            <span>YOUR FUTURE</span>
+            <strong>STARTS<br>WITH YOU.</strong>
+            <small>NEVER STOP GROWING ✦</small>
+          </div>
+          <div class="post-stats"><span>❤️ <b class="like-count">86</b> likes</span><span>12 comments</span></div>
+          <div class="post-actions">
+            <button class="like-btn" onclick="toggleLike(this)">♡ Like</button>
+            <button onclick="commentPost()">◯ Comment</button>
+            <button onclick="sharePost()">↗ Share</button>
+            <button class="save-btn" onclick="toggleSave(this)">⚑ Save</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="explore" class="page">
+      <div class="page-title"><p class="eyebrow">DISCOVER SOMETHING NEW</p><h1>Explore <span>✦</span></h1></div>
+      <div class="explore-grid">
+        <div class="explore-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Nature"><b>#Nature</b></div>
+        <div class="explore-card"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600" alt="People"><b>#People</b></div>
+        <div class="explore-card"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600" alt="Technology"><b>#Technology</b></div>
+        <div class="explore-card"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600" alt="Events"><b>#Events</b></div>
+      </div>
+    </section>
+
+    <section id="reels" class="page">
+      <div class="page-title"><p class="eyebrow">SHORT VIDEOS</p><h1>Reels <span>▷</span></h1></div>
+      <div class="empty-state"><div>▷</div><h2>Reels are coming soon</h2><p>Video feed will be connected in the next development step.</p></div>
+    </section>
+
+    <section id="messages" class="page">
+      <div class="page-title"><p class="eyebrow">STAY CONNECTED</p><h1>Messages <span>✉</span></h1></div>
+      <div class="empty-state"><div>✉</div><h2>Messages coming soon</h2><p>Private messaging will be added with secure accounts.</p></div>
+    </section>
+
+    <section id="notifications" class="page">
+      <div class="page-title"><p class="eyebrow">YOUR UPDATES</p><h1>Notifications <span>♡</span></h1></div>
+      <div class="empty-state"><div>♡</div><h2>You're all caught up!</h2><p>Your notifications will appear here.</p></div>
+    </section>
+
+    <section id="saved" class="page">
+      <div class="page-title"><p class="eyebrow">YOUR COLLECTION</p><h1>Saved Posts <span>⚑</span></h1></div>
+      <div id="savedPosts" class="empty-state"><div>⚑</div><h2>No saved posts yet</h2><p>Save posts to find them here.</p></div>
+    </section>
+
+    <section id="profile" class="page">
+      <div class="page-title"><p class="eyebrow">YOUR SPACE</p><h1>My Profile</h1></div>
+      <div class="profile-card card">
+        <div class="profile-cover"></div>
+        <div class="profile-details">
+          <div class="avatar profile-avatar">P</div>
+          <h2>Praful</h2>
+          <p class="muted">@praful · New member</p>
+          <p>Welcome to my social world! ✨</p>
+          <div class="profile-stats"><span><b id="myPostCount">0</b> Posts</span><span><b>0</b> Followers</span><span><b>0</b> Following</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="page">
+      <div class="page-title"><p class="eyebrow">MAKE IT YOURS</p><h1>Settings ⚙</h1></div>
+      <div class="card settings-card">
+        <h3>Appearance</h3>
+        <p class="muted">Premium dark theme is enabled.</p>
+        <button class="secondary-btn" onclick="alert('More settings will be added in a future update.')">⚙ More Settings</button>
+        <hr>
+        <h3>About</h3>
+        <p>PRAFUL SOCIAL · Version 1.0 Demo</p>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="rightbar">
+    <div class="card trend-card">
+      <h3>🔥 Trending</h3>
+      <div class="trend"><b>#PrafulSocial</b><small>Discover our community</small></div>
+      <div class="trend"><b>#Photography</b><small>Creative moments</small></div>
+      <div class="trend"><b>#Technology</b><small>What's new</small></div>
+      <div class="trend"><b>#Lifestyle</b><small>Daily inspiration</small></div>
+    </div>
+    <div class="card suggestion-card">
+      <h3>✦ Community</h3>
+      <p>Meet new people and discover amazing content.</p>
+      <span class="community-dot">● Community preview</span>
+    </div>
+    <div class="footer-note">© 2026 PRAFUL SOCIAL<br>Made for connection ✦</div>
+  </aside>
+
+</div>
+
+<nav class="mobile-nav">
+  <button onclick="showPage('home')">⌂<small>Home</small></button>
+  <button onclick="showPage('explore')">⌕<small>Explore</small></button>
+  <button onclick="showPage('reels')">▷<small>Reels</small></button>
+  <button onclick="showPage('messages')">✉<small>Chat</small></button>
+  <button onclick="showPage('profile')">◎<small>Profile</small></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
