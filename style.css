@@ -682,3 +682,180 @@ button {
     transition-duration: .01ms !important;
   }
 }
+
+/* =================================
+   INSTMAX PINK + PURPLE UI
+================================= */
+
+:root {
+  --bg: #100b18;
+  --panel: #1a1224;
+  --card: #21172d;
+  --border: #35253f;
+  --text: #fff4fa;
+  --muted: #a99aad;
+  --pink: #ff3978;
+  --purple: #a66bff;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+/* AUTH */
+#authPanel {
+  max-width: 430px;
+  margin: 45px auto;
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 10px 35px #ff397820;
+}
+
+#authPanel input,
+#appLayout input,
+#appLayout textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+#authPanel button,
+#publishBtn,
+#uploadReelBtn,
+#saveProfileBtn {
+  padding: 12px 20px;
+  color: white;
+  background: linear-gradient(120deg, var(--pink), var(--purple));
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+/* POST */
+.post-card {
+  margin: 16px 0;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.post-card img {
+  display: block;
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  margin-top: 12px;
+  border-radius: 14px;
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.post-actions button {
+  padding: 9px 13px;
+  color: var(--text);
+  background: #35213f;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* REELS */
+#reelsFeed {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.reel-card {
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px #0004;
+}
+
+.reel-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #08060c;
+  border-radius: 14px;
+}
+
+.reel-card p {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.reel-card small {
+  color: var(--pink);
+}
+
+/* UPLOAD PREVIEW */
+#photoPreview {
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 14px;
+  margin: 10px 0;
+}
+
+/* PROFILE */
+#profileName {
+  color: var(--pink);
+}
+
+#profileUsername {
+  color: var(--muted);
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  #authPanel {
+    margin: 20px 12px;
+    padding: 20px;
+  }
+
+  #reelsFeed {
+    grid-template-columns: 1fr;
+  }
+
+  .reel-card {
+    max-width: 420px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .post-actions button {
+    flex: 1;
+  }
+}
